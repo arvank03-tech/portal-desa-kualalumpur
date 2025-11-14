@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Desa Kualalumpur</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: #f4f7fb;
+    }
+
+    .header {
+        text-align: center;
+        padding: 22px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(135deg, #004aad, #007bff);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .container {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        max-width: 480px;
+        margin: auto;
+    }
+
+    /* Card Menu */
+    .menu {
+        background: #ffffff;
+        padding: 18px 10px;
+        border-radius: 16px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #003d7a;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.15s ease;
+    }
+
+    .menu:active {
+        transform: scale(0.95);
+    }
+
+    /* Ripple Effect */
+    .menu::after {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 50%;
+        transform: scale(1);
+        opacity: 0;
+        transition: transform 0.5s, opacity 0.8s;
+    }
+
+    .menu:active::after {
+        transform: scale(18);
+        opacity: 1;
+        transition: 0s;
+    }
+
+    /* Icon Animation */
+    .icon {
+        font-size: 38px;
+        margin-bottom: 6px;
+        display: block;
+        animation: float 2.4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+    }
+</style>
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+</head>
+<body>
+
+<div class="header">DASHBOARD PORTAL DESA KUALALUMPUR</div>
+
+<div class="container">
+
+    <div class="menu" onclick="openFullscreen('https://www.desakualalumpur.com')">
+        <i class="fa-solid fa-globe icon" style="color:#007bff;"></i>
+        Internet Desa
+    </div>
+
+    <div class="menu" onclick="go('https://docs.google.com/forms/d/e/1FAIpQLSeDoBcfn4Q6hrBRGvshs5d1zNFn_L7gMf2-Rqj8jvfDrhclbw/viewform?usp=header')">
+        <i class="fa-solid fa-user-check icon" style="color:#28a745;"></i>
+        Chek In / Daftar Hadir
+    </div>
+
+    <div class="menu" onclick="go('https://docs.google.com/forms/d/e/1FAIpQLSfx2KQjhYtGlv64iTq-7W5YjBkzv5f57p7Fy5h9UGFdpWCXIg/viewform?usp=header')">
+        <i class="fa-solid fa-clipboard-list icon" style="color:#ff8c00;"></i>
+        E-Kinerja
+    </div>
+
+    <div class="menu" onclick="go('https://docs.google.com/forms/d/e/1FAIpQLSfw00NFsGg5hFr5g0rE1GOtDidF4KtkMXW6tEUJ4-MOrJSqtg/viewform?usp=header')">
+        <i class="fa-solid fa-book icon" style="color:#9933ff;"></i>
+        Buku Ekspedisi
+    </div>
+
+    <div class="menu" onclick="go('https://docs.google.com/forms/d/e/1FAIpQLScUbzUZV7Ve-poyyObNCq70q1ngVMsIu2_Kf0HnZprxVnvdAQ/viewform?usp=header')">
+        <i class="fa-solid fa-envelope-open-text icon" style="color:#e63946;"></i>
+        Surat Keluar
+    </div>
+
+    <div class="menu" onclick="go('https://docs.google.com/forms/d/e/1FAIpQLScG4N6ri45xTJPWlD5Oy820uv_awWW2BUG3QvmQnAEt-t_OOg/viewform?usp=header')">
+        <i class="fa-solid fa-inbox icon" style="color:#009688;"></i>
+        Surat Masuk
+    </div>
+
+    <div class="menu" onclick="go('https://docs.google.com/forms/d/e/1FAIpQLSfl6yeI8ppqET5qhSO45ME6E3I_gVm4c8guSX4zRXU-alVu4Q/viewform?usp=header')">
+        <i class="fa-solid fa-bullhorn icon" style="color:#f50057;"></i>
+        Aduan / Pengaduan
+    </div>
+
+</div>
+
+<script>
+    function go(url) {
+        window.location.href = url;
+    }
+
+    // FULLSCREEN khusus Internet Desa
+    function openFullscreen(url) {
+        let win = window.open(url, "_blank");
+        if (win) {
+            win.focus();
+        }
+    }
+</script>
+
+</body>
+</html>
